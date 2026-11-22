@@ -29,8 +29,10 @@ if (support) {
   for (const link of document.querySelectorAll('a[href="#unterstuetzen"]')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      support.open = true;
-      requestAnimationFrame(() => support.querySelector('summary').focus({preventScroll: true}));
+      event.preventDefault();
+      if (location.hash !== '#unterstuetzen') history.pushState(null, '', '#unterstuetzen');
+      revealSupportFragment();
+      support.querySelector('summary').focus({preventScroll: true});
     });
   }
   window.addEventListener('hashchange', event => {
