@@ -6,25 +6,23 @@
 @media(max-width:800px){.export-layout,.project-teasers{grid-template-columns:1fr;gap:25px}.analysis-feature{padding:20px}.analysis-feature h3{font-size:22px}}
 
 /* Compact support options with one native disclosure per payment method. */
-.donation-primary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding-block: 4px 16px;
-}
+.donation-primary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 180px); align-items: start; gap: 16px; }
 .donation-primary p { color: var(--muted); margin: 0 0 12px; }
 .donation-primary .button { display: inline-flex; padding: 10px 16px; text-align: center; }
 .donation-primary img { display: block; width: 180px; max-width: 100%; height: auto; image-rendering: pixelated; }
 .donation-alternatives { border-top: 1px solid var(--line); }
 .donation-alternatives > summary { padding-block: 12px; }
 .donation-alternatives summary, .payment-list summary { cursor: pointer; }
+.support-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .payment-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .payment-list summary { padding: 10px 12px; }
 .payment-list .payment-body img { width: 180px; height: auto; margin: 12px 0; }
-.support-content:has(.payment-list details[open]) .donation-primary img { display: none; }
 @media (max-width: 600px) {
   .donation-primary { gap: 12px; }
   .donation-primary img { width: 160px; }
 }
+
+.donation-alternatives { margin-top: 10px; border: 0; }
+.donation-alternatives > summary { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; }
+.donation-alternatives > summary:hover { border-color: var(--accent); }
+@media (max-width: 600px) { .donation-primary { grid-template-columns: minmax(0, 1fr); } }
